@@ -341,7 +341,7 @@ function select(id){
   const [f,m]=fatherMother(id);
   const rel=(lab,ids)=>ids.length?`<div>${lab}</div><div>${ids.map(x=>`<span class="lnk" data-go="${x}">${esc(P[x]?P[x].name:x)}</span>`).join(', ')}</div>`:'';
   const unions=unionsOf(id).map(u=>{const o=u.partners.find(x=>x!==id);return `<span class="lnk" data-go="${o}">${esc(P[o]?P[o].name:o)}</span>${u.date?' (mariage '+fmt(u.date)+(u.place?', '+esc(u.place):'')+')':''}${u.divorce?' — <b>divorcés</b>'+(u.divorce.date?' le '+fmt(u.divorce.date):''):''} ${stBadge(u.status)}`}).join('<br>');
-  const FL={name:'Nom',name_in_act:'Nom dans les actes',birth:'Naissance',death:'Décès',death_date:'Date de décès',identification:'Identification',identification_fiche_matricule:'Identification (fiche)',decorations:'Décorations',sibling_of_yvette:'Sœur d’Yvette'};
+  const FL={name:'Nom',name_in_act:'Nom dans les actes',birth:'Naissance',death:'Décès',death_date:'Date de décès',identification:'Identification',identification_fiche_matricule:'Identification (fiche)',decorations:'Décorations',occupation:'Profession',sibling_of_yvette:'Sœur d’Yvette'};
   const fs=Object.entries(p.fact_status||{}).map(([k,v])=>`<div>${esc(FL[k]||k)}</div><div>${stBadge(v)}</div>`).join('');
   const srcs=(p.sources||[]).map(sid=>{const s=S[sid]; if(!s) return `<div class="src">${esc(sid)}</div>`;
     const files=(s.local_files||[]).map(fp=>`<div>📎 <a href="${encodeURI(fp)}" target="_blank">${esc(fp.split('/').pop())}</a></div>`).join('');
@@ -355,6 +355,7 @@ function select(id){
     <div class="kv">
       <div>Naissance</div><div>${esc([fmt(p.birth.date),p.birth.place].filter(Boolean).join(' · '))||'—'}</div>
       <div>Décès</div><div>${esc([fmt(p.death.date),p.death.place].filter(Boolean).join(' · '))||'—'}</div>
+      ${p.occupation?`<div>Profession</div><div>${esc(p.occupation)}</div>`:''}
       ${rel('Père',f?[f.parent]:[])}${f?`<div></div><div>lien ${stBadge(f.status)}</div>`:''}
       ${rel('Mère',m?[m.parent]:[])}${m?`<div></div><div>lien ${stBadge(m.status)}</div>`:''}
       ${unions?`<div>Union(s)</div><div>${unions}</div>`:''}
